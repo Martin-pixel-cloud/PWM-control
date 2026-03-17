@@ -1,0 +1,42 @@
+int sw1 = 4;
+int sw2 = 5;
+int brightness = 0;
+bool last_state = HIGH;
+
+void setup()
+{
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(sw1, INPUT_PULLUP);
+  pinMode(sw2, INPUT_PULLUP);
+  Serial.begin(9600);
+  Serial.println("PWM Control Started");
+}
+
+void loop()
+{
+  int val1 = digitalRead(sw1);
+  bool current_state = digitalRead(sw2);
+  if (val1 == LOW)
+  {
+    digitalWrite(2, HIGH);
+    Serial.println("Red LED: ON");
+  }
+  else
+  {
+    digitalWrite(2, LOW);
+    Serial.println("Red LED: OFF");
+  }
+  if (last_state == HIGH && current_state == LOW)
+  {
+    brightness += 64;
+    if (brightness > 255)
+      brightness = 0;
+    analogWrite(3, brightness);
+    Serial.print("Green LED PWM Brightness Value: ");
+    Serial.println(brightness); 
+    delay(200); 
+  }
+
+  last_state = current_state;
+}
